@@ -1,2 +1,3 @@
 7A901D63B06BCA0FB9E64CC64999DFF658DF4DA9790FE5FB5F0136BEB499CBFF  M0ModMenu.dll.v3.0.0-input-isolation.patched.dll
 1fadcfa4ba1c1175b0e038119e2ad4a5b066ab6c06321a2631a57b7a2b870d34  M0ModMenu.dll.v3.0.0-gameinput-sdl3-isolation.dll
+6c2fb9ee3c98cdb4b23925d324313f589c0ce0a99c94007d1b1ebc7034470eba  M0ModMenu.dll.v3.0.0-input-isolation-r3.dll
