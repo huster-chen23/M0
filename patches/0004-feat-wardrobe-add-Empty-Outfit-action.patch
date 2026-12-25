@@ -1,0 +1,200 @@
+From 0876c0a576decb7b9962e5eae820e53dc9098e1f Mon Sep 17 00:00:00 2001
+From: huster-chen23 <zzc2697072261@outlook.com>
+Date: Sat, 26 Dec 2026 00:22:52 +0800
+Subject: [PATCH] feat(wardrobe): add Empty Outfit action to clear all clothing
+ while keeping hair
+
+Adds CLEAR_GROUP_ALL_CLOTHING and an 'Empty Outfit' button in Wardrobe -> 6. Full Outfits & Saved Looks (plus Quick-Clear slot list):
+- Clears all wearable clothing, underwear, footwear, and accessories while keeping hair & facial hair
+- Disables NO_NUDE_GUARD_ENABLED on apply so all clothing slots remain empty
+- Adds Chinese localization and unit test coverage
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+---
+ src/i18n_zh.rs                 |  2 +
+ src/trainer_ui.rs              | 23 ++++++++++++
+ trainer-engine/src/hook.rs     |  6 +++
+ trainer-engine/src/wardrobe.rs | 68 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 99 insertions(+)
+
+diff --git a/src/i18n_zh.rs b/src/i18n_zh.rs
+index 6f139ae..d13489d 100644
+--- a/src/i18n_zh.rs
++++ b/src/i18n_zh.rs
+@@ -1924,6 +1924,8 @@ pub(crate) fn tr_exact(s: &str) -> Option<&'static str> {
+         "5. All Clothing Catalog (Unified)" => "5. 完整服装总目录 (9,987 件)",
+         "OUTFITS, SALON, BODY & FIT STUDIO" => "套装、理发、体型与适配工坊",
+         "6. Full Outfits & Saved Looks" => "6. 完整套装与穿搭收藏",
++        "Empty Outfit" => "专属空服装 (Empty Outfit)",
++        "Empty Outfit (All Clothing)" => "专属空服装 (清空全部衣物)",
+         "7. Hair, Beard & Grooming" => "7. 发型、胡须与锁发",
+         "8. Tattoo Studio (By Area & Zone)" => "8. 纹身工坊 (按区域精细划分)",
+         "9. Body Modification & Sculptor" => "9. 体型雕塑与 27 轴捏身",
+diff --git a/src/trainer_ui.rs b/src/trainer_ui.rs
+index 0bd23ec..0b82169 100644
+--- a/src/trainer_ui.rs
++++ b/src/trainer_ui.rs
+@@ -237,6 +237,7 @@ pub const QUICK_CLEAR_SLOTS: &[(&str, u8)] = &[
+     ("Lower Underwear / Swim", eng::wardrobe::CLEAR_GROUP_UNDERWEAR_BOTTOM),
+     ("Hairstyle", eng::wardrobe::CLEAR_GROUP_HAIR),
+     ("Facial Hair (Beard/Mustache)", eng::wardrobe::CLEAR_GROUP_FACIAL_HAIR),
++    ("Empty Outfit (All Clothing)", eng::wardrobe::CLEAR_GROUP_ALL_CLOTHING),
+ ];
+ pub const CLOTHING_SLOTS: &[(&str, &str)] = &[
+     ("All Clothing", ""),
+@@ -838,6 +839,7 @@ pub enum TrainerAction {
+     RevertWardrobePreviewNow,
+     CycleQuickClearSlot,
+     ClearSlotGroupNow(u8),
++    ApplyEmptyOutfit,
+     ToggleMetaPedStackMode,
+     RandomizeWardrobeNow,
+     CycleOutfitVariationsNow,
+@@ -7345,6 +7347,13 @@ pub fn build_trainer_items(
+ 
+             let mut rows = vec![
+                 MenuItem::divider("SAVED OUTFIT & BODY PRESETS"),
++                MenuItem::action_btn(
++                    "Empty Outfit",
++                    act(TrainerAction::ApplyEmptyOutfit),
++                    ApplyMode::Action,
++                    "Strips all worn clothing, underwear & accessories while keeping your hair & facial hair",
++                    "Custom Empty Outfit — disables No-Nude Guard so every clothing slot stays empty.",
++                ),
+                 MenuItem::action_btn(
+                     "Save Current Outfit & Body Preset",
+                     act(TrainerAction::SaveCurrentLookNow),
+@@ -10850,6 +10859,20 @@ pub fn execute_trainer_action(
+                 .unwrap_or("Slot");
+             return Some((format!("Removed {lbl} & rebound fit!"), true));
+         }
++        ApplyEmptyOutfit => {
++            if let Some(w) = require_attached_or_warn() {
++                return Some(w);
++            }
++            eng::enqueue(MainThreadCmd::ConfirmWardrobePreview);
++            eng::enqueue(MainThreadCmd::ClearWardrobeSlotGroup {
++                group: eng::wardrobe::CLEAR_GROUP_ALL_CLOTHING,
++                nearest_npc: tr.wardrobe_nearest_npc,
++            });
++            eng::enqueue(MainThreadCmd::InspectEquippedMetaPedParts {
++                nearest_npc: tr.wardrobe_nearest_npc,
++            });
++            return Some(("Loaded Empty Outfit (all clothing removed, hair kept)!".into(), true));
++        }
+         ToggleMetaPedStackMode => {
+             let next = !hook::metaped_stack_mode();
+             hook::set_metaped_stack_mode(next);
+diff --git a/trainer-engine/src/hook.rs b/trainer-engine/src/hook.rs
+index 5dc455d..a098cfd 100644
+--- a/trainer-engine/src/hook.rs
++++ b/trainer-engine/src/hook.rs
+@@ -42374,6 +42374,12 @@ fn apply_clear_wardrobe_slot_group(base: u64, rvas: &RvaTable, group: u8, neares
+                 clear_locked_grooming_cats(&cats);
+             }
+         }
++        if group == crate::wardrobe::CLEAR_GROUP_ALL_CLOTHING {
++            set_no_nude_guard(false);
++            remove_metaped_categories_on_ped(base, rvas, ped, &cats);
++            schedule_post_equip_fit_rebind(ped, MAIN_TICKS_SEQ.load(Ordering::Relaxed));
++            return;
++        }
+         if NO_NUDE_GUARD_ENABLED.load(Ordering::Relaxed) {
+             let (_, eff_mp) = effective_ped_metaped_type(base, rvas, ped);
+             let equipped = read_ped_equipped_categories(base, rvas, ped).unwrap_or_default();
+diff --git a/trainer-engine/src/wardrobe.rs b/trainer-engine/src/wardrobe.rs
+index 3a143f7..9a9fd5b 100644
+--- a/trainer-engine/src/wardrobe.rs
++++ b/trainer-engine/src/wardrobe.rs
+@@ -108,6 +108,8 @@ pub const CLEAR_GROUP_GLOVES: u8 = 11;
+ pub const CLEAR_GROUP_UNDERWEAR_BOTTOM: u8 = 12;
+ pub const CLEAR_GROUP_HAIR: u8 = 13;
+ pub const CLEAR_GROUP_FACIAL_HAIR: u8 = 14;
++/// Removes all wearable clothing, underwear, footwear, and accessories while keeping hair & facial hair.
++pub const CLEAR_GROUP_ALL_CLOTHING: u8 = 15;
+ 
+ /// Hover debounce before applying a live 3D on-ped try-on preview (prevents queue spam while scrolling).
+ pub const PREVIEW_DEBOUNCE_MS: u64 = 220;
+@@ -346,6 +348,39 @@ pub fn clear_group_categories(group: u8, extra_bag_cats: [u32; 5]) -> Vec<u32> {
+         CLEAR_GROUP_UNDERWEAR_BOTTOM => vec![CAT_UNDERWEAR_BOTTOM],
+         CLEAR_GROUP_HAIR => vec![CAT_HAIR],
+         CLEAR_GROUP_FACIAL_HAIR => vec![CAT_BEARD, CAT_MUSTACHE, CAT_STUBBLE],
++        CLEAR_GROUP_ALL_CLOTHING => {
++            let mut out = vec![
++                CAT_HATS,
++                CAT_SHADES,
++                CAT_MASKS,
++                CAT_JACKETS,
++                CAT_HOODIES,
++                CAT_VESTS,
++                CAT_SHIRTS,
++                CAT_TSHIRTS,
++                CAT_TANKTOPS,
++                CAT_SWEATSHIRTS,
++                CAT_DRESS,
++                CAT_COSTUME,
++                CAT_PANTS,
++                CAT_SHORTS,
++                CAT_SKIRTS,
++                CAT_UNDERWEAR_BRA,
++                CAT_UNDERWEAR_BOTTOM,
++                CAT_BOOTS,
++                CAT_SHOES,
++                CAT_GLOVES,
++                CAT_WATCHES,
++                CAT_BACKPACK,
++                CAT_DUFFEL,
++            ];
++            for c in extra_bag_cats {
++                if c != 0 && !out.contains(&c) {
++                    out.push(c);
++                }
++            }
++            out
++        }
+         _ => Vec::new(),
+     }
+ }
+@@ -717,6 +752,39 @@ pub fn pick_fursuit_is_lioness(style: u8, ped_seed: u64, is_player: bool) -> boo
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn empty_outfit_clear_group_strips_all_clothing_and_preserves_hair() {
++        let extra = [0x1111_2222, 0, 0x3333_4444, 0, 0];
++        let cats = clear_group_categories(CLEAR_GROUP_ALL_CLOTHING, extra);
++        for expected in [
++            CAT_SHIRTS,
++            CAT_JACKETS,
++            CAT_DRESS,
++            CAT_COSTUME,
++            CAT_PANTS,
++            CAT_UNDERWEAR_BRA,
++            CAT_UNDERWEAR_BOTTOM,
++            CAT_SHOES,
++            CAT_HATS,
++            CAT_GLOVES,
++            CAT_BACKPACK,
++            0x1111_2222,
++            0x3333_4444,
++        ] {
++            assert!(cats.contains(&expected), "missing cat {expected:#x}");
++        }
++        for kept in [
++            CAT_HAIR,
++            CAT_HAIRCOLOR,
++            CAT_BEARD,
++            CAT_MUSTACHE,
++            CAT_STUBBLE,
++            CAT_BODYNIPPLES,
++        ] {
++            assert!(!cats.contains(&kept), "must not clear {kept:#x}");
++        }
++    }
++
+     #[test]
+     fn strict_gender_guard_blocks_male_items_on_lucia_and_female_on_jason() {
+         // Lucia (mp_type = 1)
+-- 
+2.56.0.windows.4
+
