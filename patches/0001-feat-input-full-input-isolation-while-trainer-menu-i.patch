@@ -1,0 +1,106 @@
+From 71bb6ddba82caddc1a802158ef90f464e0cfd0e9 Mon Sep 17 00:00:00 2001
+From: huster-chen23 <huster-chen23@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 22:51:19 +0800
+Subject: [PATCH] feat(input): full input isolation while trainer menu is open
+ (VODKA tested)
+
+Problem: while the F4 trainer menu is open, game input still passes through - the character/vehicle keeps responding to WASD/sticks. Root cause: should_block_game_vk() only blocked nav keys and hotkeys, xinput_suppress_mask() only masked 0x330F (D-Pad/LB/RB/A/B), and sticks/triggers were never zeroed.
+
+Changes:
+
+- src/lib.rs should_block_game_vk(): when MENU_OPEN (or close latch) suppress EVERY game-bound VK. M0's own input paths read the real Win32 exports via raw_key_down()/resolve_real_get_async_key_state() so menu navigation is unaffected.
+
+- src/lib.rs xinput_suppress_mask(): menu-open mask 0x330F -> 0xFFFF (all buttons).
+
+- proxy/src/lib.rs hook_xinput_get_state/_ex: when is_menu_open() zero the whole XInputGamepadRaw (buttons, triggers, sticks).
+
+Tested on: VODKA 0.9.2 (mods-dir loading, Coexistence Full Mode), RTX 4060 Laptop 8GB, GTA VI build 1.0.2.1. Trainer menu renders in Chinese, navigation unaffected.
+
+Known limitation: keyboard passthrough persists for GDK titles that read input via the GameInput API (xgameruntime.dll) - Win32 IAT hooks cannot reach it. See HANDOVER.md for the full test-rig report.
+---
+ proxy/src/lib.rs | 28 ++++++++++++++++++++++++++++
+ src/lib.rs       | 15 +++++++++++++--
+ 2 files changed, 41 insertions(+), 2 deletions(-)
+
+diff --git a/proxy/src/lib.rs b/proxy/src/lib.rs
+index a319eaa..acd897d 100644
+--- a/proxy/src/lib.rs
++++ b/proxy/src/lib.rs
+@@ -3394,6 +3394,20 @@ unsafe extern "system" fn hook_xinput_get_state(
+     let orig: XInputGetStateFn = unsafe { std::mem::transmute(orig_ptr) };
+     let res = unsafe { orig(dw_user_index, p_state) };
+     if res == 0 && !p_state.is_null() {
++        // Full pad isolation while the menu is open: zero buttons, triggers and sticks so
++        // gameplay input cannot leak through while the trainer menu has focus.
++        if m0_mod_menu::is_menu_open() {
++            unsafe {
++                (*p_state).gamepad.w_buttons = 0;
++                (*p_state).gamepad.b_left_trigger = 0;
++                (*p_state).gamepad.b_right_trigger = 0;
++                (*p_state).gamepad.s_thumb_lx = 0;
++                (*p_state).gamepad.s_thumb_ly = 0;
++                (*p_state).gamepad.s_thumb_rx = 0;
++                (*p_state).gamepad.s_thumb_ry = 0;
++            }
++            return res;
++        }
+         let mask = m0_mod_menu::xinput_suppress_mask();
+         if mask != 0 {
+             unsafe {
+@@ -3415,6 +3429,20 @@ unsafe extern "system" fn hook_xinput_get_state_ex(
+     let orig: XInputGetStateFn = unsafe { std::mem::transmute(orig_ptr) };
+     let res = unsafe { orig(dw_user_index, p_state) };
+     if res == 0 && !p_state.is_null() {
++        // Full pad isolation while the menu is open: zero buttons, triggers and sticks so
++        // gameplay input cannot leak through while the trainer menu has focus.
++        if m0_mod_menu::is_menu_open() {
++            unsafe {
++                (*p_state).gamepad.w_buttons = 0;
++                (*p_state).gamepad.b_left_trigger = 0;
++                (*p_state).gamepad.b_right_trigger = 0;
++                (*p_state).gamepad.s_thumb_lx = 0;
++                (*p_state).gamepad.s_thumb_ly = 0;
++                (*p_state).gamepad.s_thumb_rx = 0;
++                (*p_state).gamepad.s_thumb_ry = 0;
++            }
++            return res;
++        }
+         let mask = m0_mod_menu::xinput_suppress_mask();
+         if mask != 0 {
+             unsafe {
+diff --git a/src/lib.rs b/src/lib.rs
+index f551978..15a7c0f 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -118,6 +118,16 @@ pub fn should_block_game_vk(vk: u32) -> bool {
+     {
+         return true;
+     }
++    // Full input isolation: while the menu (or its close latch) is active, suppress EVERY
++    // game-bound key. M0's own input paths read the real Win32 APIs directly (raw_key_down
++    // resolves the un-hooked user32 export), so menu navigation is unaffected.
++    if MENU_OPEN_MIRROR.load(Ordering::Acquire) {
++        return true;
++    }
++    let latch = CLOSE_LATCH_UNTIL_MS.load(Ordering::Relaxed);
++    if latch != 0 && mono_ms() < latch {
++        return true;
++    }
+     let is_nav = matches!(
+         vk,
+         0x01 | 0x02
+@@ -193,8 +203,9 @@ pub fn xinput_suppress_mask() -> u16 {
+         return 0xFFFF;
+     }
+     if MENU_OPEN_MIRROR.load(Ordering::Acquire) {
+-        // D-Pad (0x000F) + LB/RB (0x0300) + A/B (0x3000)
+-        0x330F
++        // Full pad isolation while the menu is open: every button is masked, and the
++        // XInput hooks also zero sticks and triggers in this mode.
++        0xFFFF
+     } else {
+         let until = CLOSE_LATCH_UNTIL_MS.load(Ordering::Relaxed);
+         if until != 0 && mono_ms() < until {
+-- 
+2.47.1.windows.1
+

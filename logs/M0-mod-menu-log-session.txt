@@ -1,0 +1,56 @@
+[pid=25540] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=25540] [M0 Mod Menu] Loaded v3.0.0 exe=vodka.exe console=series-s chain=System32\dxgi.dll
+[pid=25540] [M0 Mod Menu] Phase B injected 25 switches (preserved 4): LARP_CORES=fast LARP_TRAINER=1 LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_RESOLUTION=1920x1080 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=14500] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=14500] [M0 Mod Menu] Loaded v3.0.0 exe=vodka.exe console=series-s chain=System32\dxgi.dll
+[pid=14500] [M0 Mod Menu] Phase B injected 22 switches (preserved 4): LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=14500] [M0 Mod Menu] Hooked SDL3!SDL_GetGamepadButton via GetProcAddress — controller D-Pad/Phone isolation active.
+[pid=14500] [M0 Ada MFG] Temporal midpoint fix applied: redirected 8 EstimateIntermMvecsScatter descriptor(s) (98704 -> 127504 bytes, sm_89 JIT PTX)
+[pid=14500] [M0 Mod Menu] Attached DX12 swapchain on GPU='NVIDIA GeForce RTX 4060 Laptop GPU' (vendor=0x10DE, 7956 MB VRAM).
+[pid=14500] [M0 Mod Menu] [Trainer] Attached @ 0x7FFF24EE0000
+[pid=14500] [M0 Mod Menu] SwapChain Present active — Press [Insert], [F4], or [LB + D-Pad Right].
+[pid=14500] [Preview] Live 2D catalog ready from E:\Game\GTA6\Grand Theft Auto VI\game (vehicles=622, weapons=195, animals=251)
+[pid=14500] [DLSS5] Supervisor thread Per-Monitor DPI v2: ACTIVE
+[pid=29148] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=29148] [M0 Mod Menu] Loaded v3.0.0 exe=vodka.exe console=series-s chain=System32\dxgi.dll
+[pid=29148] [M0 Mod Menu] Phase B injected 25 switches (preserved 4): LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_DLSS_PATH=E:\Game\GTA6\Grand Theft Auto VI\vodka-win64\dlss LARP_STREAMLINE_DIR=E:\Game\GTA6\Grand Theft Auto VI\vodka-win64\streamline LARP_RESOLUTION=1920x1080 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=2280] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=2280] [M0 Mod Menu] Loaded v3.0.0 exe=vodka.exe console=series-s chain=System32\dxgi.dll
+[pid=2280] [M0 Mod Menu] Phase B injected 22 switches (preserved 4): LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=2280] [M0 Ada MFG] Temporal midpoint fix applied: redirected 8 EstimateIntermMvecsScatter descriptor(s) (98704 -> 127504 bytes, sm_89 JIT PTX)
+[pid=2280] [M0 Mod Menu] Attached DX12 swapchain on GPU='NVIDIA GeForce RTX 4060 Laptop GPU' (vendor=0x10DE, 7956 MB VRAM).
+[pid=2280] [Preview] Live 2D catalog ready from E:\Game\GTA6\Grand Theft Auto VI\game (vehicles=622, weapons=195, animals=251)
+[pid=2280] [M0 Mod Menu] [Trainer] Attached @ 0x7FFF2FB50000
+[pid=2280] [M0 Mod Menu] SwapChain Present active — Press [Insert], [F4], or [LB + D-Pad Right].
+[pid=2280] [DLSS5] Supervisor thread Per-Monitor DPI v2: ACTIVE
+[pid=4820] VODKA Coexistence Full Mode active via mods\M0ModMenu.dll — [Insert] Booster + Visuals  |  [F4] Trainer (OptiScaler/AMDNR dxgi.dll untouched)
+[pid=4820] [M0 Standalone] Loaded v3.0.0 into exe=vodka.exe (pid=4820) — waiting for DX12...
+[pid=4820] [Preview] Live 2D catalog ready from E:\Game\GTA6\Grand Theft Auto VI\game (vehicles=622, weapons=195, animals=251)
+[pid=4820] [M0 Mod Menu] [Trainer] Attached @ 0x7FFF24EE0000
+[pid=4820] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=4820] [M0 Standalone] Universal DX12 live hooks armed (hooked=true, optiscaler_safe=false) — awaiting next Present frame.
+[pid=4820] [M0 Mod Menu] Phase B injected 22 switches (preserved 4): LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=4820] [M0 Mod Menu] Attached DX12 swapchain on GPU='NVIDIA GeForce RTX 4060 Laptop GPU' (vendor=0x10DE, 7956 MB VRAM).
+[pid=4820] [M0 Mod Menu] SwapChain Present active — Press [Insert], [F4], or [LB + D-Pad Right].
+[pid=4820] [M0 Ada MFG] Temporal midpoint fix applied: redirected 8 EstimateIntermMvecsScatter descriptor(s) (98704 -> 127504 bytes, sm_89 JIT PTX)
+[pid=11636] VODKA Coexistence Full Mode active via mods\M0ModMenu.dll — [Insert] Booster + Visuals  |  [F4] Trainer (OptiScaler/AMDNR dxgi.dll untouched)
+[pid=11636] [M0 Standalone] Loaded v3.0.0 into exe=vodka.exe (pid=11636) — waiting for DX12...
+[pid=11636] [Preview] Live 2D catalog ready from E:\Game\GTA6\Grand Theft Auto VI\game (vehicles=622, weapons=195, animals=251)
+[pid=11636] [M0 Mod Menu] [Trainer] Attached @ 0x7FFF11370000
+[pid=11636] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=11636] [M0 Standalone] Universal DX12 live hooks armed (hooked=true, optiscaler_safe=false) — awaiting next Present frame.
+[pid=11636] [M0 Mod Menu] Phase B injected 22 switches (preserved 4): LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=11636] [M0 Mod Menu] Attached DX12 swapchain on GPU='NVIDIA GeForce RTX 4060 Laptop GPU' (vendor=0x10DE, 7956 MB VRAM).
+[pid=11636] [M0 Mod Menu] SwapChain Present active — Press [Insert], [F4], or [LB + D-Pad Right].
+[pid=11636] [M0 Ada MFG] Temporal midpoint fix applied: redirected 8 EstimateIntermMvecsScatter descriptor(s) (98704 -> 127504 bytes, sm_89 JIT PTX)
+[pid=28084] VODKA Coexistence Full Mode active via mods\M0ModMenu.dll — [Insert] Booster + Visuals  |  [F4] Trainer (OptiScaler/AMDNR dxgi.dll untouched)
+[pid=28084] [M0 Standalone] Loaded v3.0.0 into exe=vodka.exe (pid=28084) — waiting for DX12...
+[pid=28084] [Preview] Live 2D catalog ready from E:\Game\GTA6\Grand Theft Auto VI\game (vehicles=622, weapons=195, animals=251)
+[pid=28084] [M0 Mod Menu] [Trainer] Attached @ 0x7FFF24EE0000
+[pid=28084] [M0 Mod Menu] Input isolation IAT hooks: GetAsyncKeyState=true GetKeyState=false GetKeyboardState=false GetRawInputData=true SetWindowLongPtrW=true GetWindowLongPtrW=true XInputGetState=true XInputGetStateEx=false GetProcAddress=true CreateFileW=true ReadFile=true GetOverlappedResult=true GetOverlappedResultEx=true CloseHandle=true
+[pid=28084] [M0 Standalone] Universal DX12 live hooks armed (hooked=true, optiscaler_safe=false) — awaiting next Present frame.
+[pid=28084] [M0 Mod Menu] Hooked SDL3!SDL_GetGamepadButton via GetProcAddress — controller D-Pad/Phone isolation active.
+[pid=28084] [M0 Mod Menu] Phase B injected 22 switches (preserved 4): LARP_PIPELINE_WAIT_MS=4 LARP_RESIDENCY_PRIORITY=1 LARP_WAIT_SPIN_US=25 LARP_WEATHER_FIX=1 LARP_DSTORAGE_STAGING_MB=32 LARP_DSTORAGE_CACHE_GB=64 LARP_XMA_PRIORITY=2 LARP_AUDIO_LOCK=1 LARP_DLSS_PRESET=m LARP_REFLEX_SLEEP=0 LARP_SL_REFLEX_SLEEP=0 LARP_REFLEX_CPU_SLEEP=never LARP_REFLEX=0 LARP_MFG_UNLOCKER=1 LARP_RR_RAW=1 LARP_RT_FAST_TRACE=1 LARP_DEFER_LISTS=0 LARP_SEND_AS_PREPARED=0 LARP_INFLATE_CACHE_MB=128 LARP_HIDE_PIPELINE_BANNER=0 LARP_VSYNC=0 LARP_ASYNC_COMPUTE=0
+[pid=28084] [M0 Mod Menu] Attached DX12 swapchain on GPU='NVIDIA GeForce RTX 4060 Laptop GPU' (vendor=0x10DE, 7956 MB VRAM).
+[pid=28084] [M0 Mod Menu] SwapChain Present active — Press [Insert], [F4], or [LB + D-Pad Right].
+[pid=28084] [M0 Ada MFG] Temporal midpoint fix applied: redirected 8 EstimateIntermMvecsScatter descriptor(s) (98704 -> 127504 bytes, sm_89 JIT PTX)
