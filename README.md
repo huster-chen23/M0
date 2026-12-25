@@ -16,8 +16,8 @@ GTA VI PC 兼容层（larp / VODKA / LarpCity）生态下 **M0 Mod Menu** 的测
 
 ## 当前状态速览
 
-- ✅ F4 菜单打开时的输入屏蔽补丁：已实现、已构建、已部署（Win32/XInput 层）
-- ⚠️ **架构发现**：GTA VI GDK 版游戏本体输入走 GameInput API（xgameruntime.dll），Win32 IAT 钩子够不到——彻底修复需要 GameInput 层钩子（详见 HANDOVER.md §2.1）
+- ✅ F4 菜单打开时的输入屏蔽补丁（Win32/XInput 层）：已实现、已构建、已部署（`patches/0001-*.patch`）
+- ✅ GameInput / SDL3 / WndProc / Sony HID 全层输入隔离补丁：已实现、单测通过（157 passed）、已构建 Release DLL（`patches/0002-*.patch`、`binaries/M0ModMenu.dll.v3.0.0-gameinput-sdl3-isolation.dll`），待测试端实机验证并回传日志
 - ⚠️ dxgi.dll 贴身模式在 VODKA 0.9.2 上堆损坏崩溃（0xC0000374）——请使用 mods 目录加载模式（详见 HANDOVER.md §2.2）
 
 ## 分工与协作流程
